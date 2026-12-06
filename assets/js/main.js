@@ -29,15 +29,7 @@
 
   syncThemeUI();
 
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const next =
-        document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      syncThemeUI();
-    });
-  }
+  // 点击切换由 index.html 头部的内联脚本处理（避免资源缓存导致按钮失效）
 
   // 用户没有手动选择时，跟随系统主题变化
   themeQuery.addEventListener?.('change', (event) => {

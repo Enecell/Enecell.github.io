@@ -24,8 +24,9 @@ python -m http.server 8000
 - **主题**：点击导航栏右侧的太阳 / 月亮图标切换，选择会记住
 - **文案**：改 `index.html`
 - **头像**：替换 `assets/images/avatar.jpg`（正方形照片）
-- **随机背景**：改 `index.html` 的 `<head>` 里 `backgrounds` 数组
-- **背景清晰度**：改 `style.css` 里 `body` 的遮罩透明度（当前 `0.62`，越小图越明显）
+- **标签页图标**：替换 `assets/images/favicon.png`（64×64）；iOS 主屏图标是 `apple-touch-icon.png`（180×180）
+- **随机背景**：改 `index.html` 的 `<head>` 里 `backgrounds` 数组，每项可单独设置 `desktop` / `mobile` 取景位置
+- **背景明暗**：改 `style.css` 里的 `--bg-overlay`（浅色主题和深色主题各有一处）
 - **配色 / 字体 / 间距**：改 `style.css` 顶部 `:root`
 - **项目配图**：覆盖 `assets/images/` 下同名文件
 

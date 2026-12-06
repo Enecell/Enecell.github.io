@@ -6,33 +6,75 @@
   <title>Enecell — 机器人 · 强化学习 · 嵌入式</title>
   <meta name="description" content="机器人方向应用工程师的个人主页：强化学习运动控制、Sim2Real 迁移与嵌入式部署。" />
   <meta name="theme-color" content="#f4f1ea" />
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
 
   <!-- 主题：优先本地记忆，其次跟随系统；放在 CSS 前避免闪白 -->
   <script>
     (() => {
-      const saved = localStorage.getItem('theme');
+      const root = document.documentElement;
+      const meta = document.querySelector('meta[name="theme-color"]');
+
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch (err) {
+        /* 隐私模式等场景下忽略 */
+      }
+
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const theme = saved || (prefersDark ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-      const meta = document.querySelector('meta[name="theme-color"]');
+      root.setAttribute('data-theme', theme);
       if (meta) meta.setAttribute('content', theme === 'dark' ? '#111316' : '#f4f1ea');
+
+      const syncToggle = (toggle) => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        const label = isDark ? '切换到浅色模式' : '切换到深色模式';
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+        toggle.setAttribute('aria-pressed', String(isDark));
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.querySelector('.theme-toggle');
+        if (toggle) syncToggle(toggle);
+      });
+
+      // 事件委托：不依赖 main.js，资源被缓存或加载失败时按钮也能用
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+        const toggle = target.closest('.theme-toggle');
+        if (!toggle) return;
+
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (err) {
+          /* 忽略 */
+        }
+        if (meta) meta.setAttribute('content', next === 'dark' ? '#111316' : '#f4f1ea');
+        syncToggle(toggle);
+      });
     })();
   </script>
 
   <link rel="stylesheet" href="assets/css/style.css" />
 
-  <!-- 每次进入页面随机选择一张背景图；增删图片只需改这个数组 -->
+  <!-- 每次进入页面随机选择一张背景图；desktop / mobile 分别控制取景位置 -->
   <script>
     (() => {
       const backgrounds = [
-        'assets/images/bg.jpg',
-        'assets/images/bg1.jpg',
+        { src: 'assets/images/bg.jpg', desktop: '60% center', mobile: '68% center' },
+        { src: 'assets/images/bg1.jpg', desktop: 'center', mobile: '40% center' },
       ];
       const picked = backgrounds[Math.floor(Math.random() * backgrounds.length)];
       // 用绝对地址，避免相对路径按 CSS 文件位置解析
-      const url = new URL(picked, document.baseURI).href;
+      const url = new URL(picked.src, document.baseURI).href;
       document.documentElement.style.setProperty('--bg-image', `url("${url}")`);
+      document.documentElement.style.setProperty('--bg-position', picked.desktop);
+      document.documentElement.style.setProperty('--bg-position-mobile', picked.mobile);
     })();
   </script>
 </head>
@@ -47,24 +89,22 @@
         <span>Enecell</span>
       </a>
 
-      <div class="topbar-right">
-        <nav class="nav" aria-label="页面导航">
-          <a href="#about">关于</a>
-          <a href="#projects">项目</a>
-          <a href="#experience">经历</a>
-          <a href="#skills">技能</a>
-        </nav>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#about">关于</a>
+        <a href="#projects">项目</a>
+        <a href="#experience">经历</a>
+        <a href="#skills">技能</a>
+      </nav>
 
-        <button class="theme-toggle" type="button" aria-label="切换深色模式">
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
+      <button class="theme-toggle" type="button" aria-label="切换深色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
     </div>
   </header>
 

@@ -91,7 +91,7 @@ body::before {
     linear-gradient(var(--bg-overlay), var(--bg-overlay)),
     var(--bg-image, url("../images/bg.jpg"));
   background-size: cover;
-  background-position: center;
+  background-position: var(--bg-position, center);
   background-repeat: no-repeat;
   pointer-events: none;
 }
@@ -197,6 +197,8 @@ a {
   display: flex;
   align-items: center;
   gap: 2px;
+  min-width: 0;
+  margin-left: auto;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -222,13 +224,6 @@ a {
 .nav a.is-active {
   background: var(--ink);
   color: var(--paper);
-}
-
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
 }
 
 .theme-toggle {
@@ -1038,6 +1033,10 @@ html[data-theme="dark"] .hero::before {
     font-size: 15px;
   }
 
+  body::before {
+    background-position: var(--bg-position-mobile, var(--bg-position, center));
+  }
+
   .topbar-inner {
     height: 60px;
     padding: 0 16px;
@@ -1146,9 +1145,6 @@ html[data-theme="dark"] .hero::before {
   .nav a {
     padding: 5px 8px;
     font-size: 12.5px;
-  }
-  .topbar-right {
-    gap: 6px;
   }
   .theme-toggle {
     width: 32px;
