@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enecell — 机器人 · 强化学习 · 嵌入式</title>
+  <meta name="description" content="机器人方向应用工程师的个人主页：强化学习运动控制、Sim2Real 迁移与嵌入式部署。" />
+  <meta name="theme-color" content="#f4f1ea" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- 每次进入页面随机选择一张背景图；增删图片只需改这个数组 -->
+  <script>
+    (() => {
+      const backgrounds = [
+        'assets/images/bg.jpg',
+        'assets/images/bg1.jpg',
+      ];
+      const picked = backgrounds[Math.floor(Math.random() * backgrounds.length)];
+      // 用绝对地址，避免相对路径按 CSS 文件位置解析
+      const url = new URL(picked, document.baseURI).href;
+      document.documentElement.style.setProperty('--bg-image', `url("${url}")`);
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#about">跳到主要内容</a>
+
+  <!-- ================= 顶部导航 ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Enecell</span>
+      </a>
+
+      <nav class="nav" aria-label="页面导航">
+        <a href="#about">关于</a>
+        <a href="#projects">项目</a>
+        <a href="#experience">经历</a>
+        <a href="#skills">技能</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 首屏 ================= -->
+    <section class="hero">
+      <div class="hero-inner">
+        <!-- 头像占位：后期替换为 <img src="assets/images/avatar.jpg" alt="Enecell 的头像" class="avatar-img" />
+        <div class="hero-avatar" role="img" aria-label="头像占位，后期替换">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <circle cx="80" cy="62" r="26" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M34 138c6-29 24-42 46-42s40 13 46 42" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          </svg>
+          <span class="avatar-tag">PHOTO / 占位</span>
+        </div> -->
+        <div class="hero-avatar">
+          <img src="assets/images/avatar.jpg" alt="Enecell 的头像" class="avatar-img" />
+        </div>
+
+        <p class="hero-kicker">ROBOTICS · REINFORCEMENT LEARNING · EMBEDDED</p>
+
+        <h1 class="hero-title">
+          你好，我是 Enecell
+        </h1>
+
+        <p class="hero-bio">
+          一个机器人开发爱好者，目前专注足式机器人运动控制与具身智能的国产端侧部署。
+        </p>
+
+    
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#projects">
+            看看项目
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="hero-social" aria-label="联系方式">
+          <a href="mailto:Enecell@163.com" aria-label="邮箱">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>邮箱</span>
+          </a>
+          <a href="https://github.com/Enecell" target="_blank" rel="noopener noreferrer" aria-label="代码仓库">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.08 1.84 1.23 1.84 1.23 1.07 1.83 2.8 1.3 3.48.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.62-2.81 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>
+            <span>代码仓库</span>
+          </a>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="向下滚动">
+        <span>SCROLL</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <!-- ================= 01 关于 ================= -->
+    <section id="about" class="section">
+      <div class="section-inner">
+        <header class="section-head reveal">
+          <div class="section-title">
+            <span class="index">01</span>
+            <h2>关于我</h2>
+          </div>
+          <span class="section-sub">ABOUT</span>
+        </header>
+
+        <div class="about-grid">
+          <p class="about-lead reveal">
+            机器人开发爱好者
+            <br />
+            擅长<strong>MCU</strong>与<strong>Linux</strong>应用层开发。
+          </p>
+          <div class="about-more reveal">
+            <p>
+              做过四足机器人从仿真训练到实物部署的完整链路，排球击打机器人的控制框架编写，
+              也在国产芯片与操作系统上跑通过具身智能模型的端侧推理；
+              以及基础的硬件、结构工作。
+            </p>
+            <dl class="quick-facts">
+              <div><dt>方向</dt><dd>RL 运动控制 / Sim2Real / 嵌入式</dd></div>
+              <div><dt>平台</dt><dd>STM32 · RK3588 · Linux</dd></div>
+         
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 项目 ================= -->
+    <section id="projects" class="section">
+      <div class="section-inner">
+        <header class="section-head reveal">
+          <div class="section-title">
+            <span class="index">02</span>
+            <h2>项目</h2>
+          </div>
+          <span class="section-sub">SELECTED WORK</span>
+        </header>
+
+        <div class="project-grid">
+          <!-- 项目 1 -->
+          <article class="pcard reveal">
+            <figure class="pcard-media">
+              <img src="assets/images/project-quadruped.jpg" alt="串联四足机器人实物" loading="lazy" />
+            </figure>
+            <div class="pcard-body">
+              <p class="pcard-meta">2025.09 — 2026.07 · 项目负责人</p>
+              <h3>串联四足机器人的 RL 训练及部署</h3>
+              <p class="pcard-desc">
+                端到端打通强化学习仿真训练、Sim2Real 迁移与嵌入式部署，让四足机器人在非结构化地形上稳定行走。
+              </p>
+              <ul class="chips">
+                <li>强化学习</li>
+                <li>Isaac Gym</li>
+                <li>MuJoCo</li>
+                <li>Sim2Real</li>
+                
+              </ul>
+              <details class="pcard-details">
+                <summary>项目详情</summary>
+                <ul class="bullets">
+                  <li>主导 URDF 建模与 XML 物理环境配置，校准 12 个关节运动限位与碰撞检测参数。</li>
+                  <li>基于 Isaac Gym + HIMloco 搭建训练框架，迭代步态稳定性、能耗、速度跟踪与抗扰动奖励。</li>
+                  <li>搭建 LCM 通讯框架，热路径采用 atomic 共享内存免序列化，实现 200 Hz 伺服与 50 Hz ONNX 推理协同。</li>
+                  <li>使用 MuJoCo 完成 Sim2Sim 验证，实现向实物的 zero-shot 迁移；搭配 Conda / Docker 多机训练与 CSV 日志回放。</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+
+          <!-- 项目 2 -->
+          <article class="pcard reveal">
+            <figure class="pcard-media">
+              <img src="assets/images/project-volleyball.jpg" alt="双目视觉自动追踪击球机器人" loading="lazy" />
+            </figure>
+            <div class="pcard-body">
+              <p class="pcard-meta">2025.03 — 2025.08 · 嵌入式负责人</p>
+              <h3>基于双目视觉的自动追踪击球机器人</h3>
+              <p class="pcard-desc">
+                ROBOCON 2025 排球挑战赛的全向轮底盘 + Delta 机械臂系统，在高速视觉追踪下完成精准击球。
+              </p>
+              <ul class="chips">
+                <li>STM32F4</li>
+                <li>FreeRTOS</li>
+                <li>增量式 PID</li>
+                <li>Delta 机构</li>
+                <li>双目视觉</li>
+              </ul>
+              <details class="pcard-details">
+                <summary>项目详情</summary>
+                <ul class="bullets">
+                  <li>在 STM32F4 上基于 FreeRTOS 完成多任务调度，并行处理 IMU、增量式 PID 速度环与 DMA 串口通信。</li>
+                  <li>设计手动遥控 / 视觉自动控制双模式切换，统一 STM32、自制 2.4 GHz 遥控器与上位机通信协议。</li>
+                  <li>基于 Python 完成 Delta 并联机构正 / 逆运动学建模，计算并可视化 400 × 400 × 300 mm³ 工作空间。</li>
+                </ul>
+              </details>
+              <a class="pcard-link" href="https://github.com/Enecell/CURC-Robocon2025-Volleyball_MTI" target="_blank" rel="noopener noreferrer">
+                查看开源仓库
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 项目 3 -->
+          <article class="pcard reveal">
+            <figure class="pcard-media">
+              <img src="assets/images/project-vla.jpg" alt="VLA 机械臂与端侧开发板" loading="lazy" />
+            </figure>
+            <div class="pcard-body">
+              <p class="pcard-meta">2026.07 — 2026.08 · 实习项目</p>
+              <h3>VLA 机械臂模型训练与国产端侧部署</h3>
+              <p class="pcard-desc">
+                基于 LeRobot 训练 VLA 模型，在 RK3588 + OpenHarmony 上跑通机械臂端侧推理链路。
+              </p>
+              <ul class="chips">
+                <li>LeRobot</li>
+                <li>VLA</li>
+                <li>RK3588</li>
+                <li>OpenHarmony</li>
+                <li>具身智能</li>
+              </ul>
+              <details class="pcard-details">
+                <summary>项目详情</summary>
+                <ul class="bullets">
+                  <li>基于 LeRobot 具身智能框架，配合端侧数据集完成 VLA 模型的训练、微调与策略评估。</li>
+                  <li>在 RK3588 开发板上搭建 OpenHarmony 运行环境，解决模型在异构端侧的编译与部署问题。</li>
+                  <li>使用 HDC / ADB 完成系统监控、日志分析与通信联调，跑通 VLA 机械臂端侧推理链路。</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+
+          <!-- 项目 4 -->
+          <article class="pcard reveal">
+            <figure class="pcard-media">
+              <img src="assets/images/project-hardware.jpg" alt="便携式多功能主控板与透明外壳" loading="lazy" />
+            </figure>
+            <div class="pcard-body">
+              <p class="pcard-meta">硬件实践 · 独立完成</p>
+              <h3>软硬件协同与硬件原型设计</h3>
+              <p class="pcard-desc">
+                独立完成「原理图 — PCB — 3D 外壳」闭环，交付迭代两版的便携调试硬件套件。
+              </p>
+              <ul class="chips">
+                <li>STM32F103</li>
+                <li>PCB</li>
+                <li>JLCEDA</li>
+                <li>3D 建模</li>
+              </ul>
+              <details class="pcard-details">
+                <summary>项目详情</summary>
+                <ul class="bullets">
+                  <li>基于 STM32F103C8T6 设计便携式多功能主控板，优化电源与信号布局，集成常用调试接口。</li>
+                  <li>完成 3D 结构建模与外壳防护设计，通过光固化树脂（高透明）与 PETG（耐磨）两种方案适配。</li>
+                  <li>经历两版电路与结构迭代，保证现场调试时的电气稳定性与便携性。</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 经历 ================= -->
+    <section id="experience" class="section">
+      <div class="section-inner">
+        <header class="section-head reveal">
+          <div class="section-title">
+            <span class="index">03</span>
+            <h2>经历</h2>
+          </div>
+          <span class="section-sub">EXPERIENCE</span>
+        </header>
+
+        <ol class="timeline">
+          <li class="reveal">
+            <span class="tl-date">2026.07 — 2026.08</span>
+            <div class="tl-body">
+              <span class="tl-kind">实习</span>
+              <h3>应用实习生 · 厦门贝启科技有限公司</h3>
+              <p>
+                基于 LeRobot 进行 VLA 模型训练与微调，在 RK3588 + OpenHarmony 上完成模型部署与跨平台联调，
+                跑通具身智能模型在国产端侧系统上的工程化落地。
+              </p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">2026.08</span>
+            <div class="tl-body">
+              <span class="tl-kind">竞赛</span>
+              <h3>第九届全国大学生嵌入式芯片与系统设计竞赛<span class="tl-prize">南部赛区二等奖</span></h3>
+              <p>
+                参加第九届全国大学生嵌入式芯片与系统设计竞赛，调整完善机器人功能，获南部赛区二等奖。
+              </p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">2025.09 — 2026.07</span>
+            <div class="tl-body">
+              <span class="tl-kind">竞赛 · 项目负责人</span>
+              <h3>ROBOCON 仿生足式机器人挑战赛 <span class="tl-prize">国家级三等奖</span></h3>
+              <p>
+                担任项目负责人，主导串联四足机器人的强化学习训练、Sim2Real 迁移与嵌入式部署，
+                带队参赛并获国家级三等奖。
+              </p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">2025.09</span>
+            <div class="tl-body">
+              <span class="tl-kind">开源 · 项目负责人</span>
+              <h3>三轴并联Delta机械臂算法开源</h3>
+              <p>
+                针对三轴并联Delta机械臂的工作空间约束与多目标角度解算问题，完成运动学建模、工作空间计算与可视化
+
+              </p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">2025.08</span>
+            <div class="tl-body">
+              <span class="tl-kind">竞赛</span>
+              <h3>第八届全国大学生嵌入式芯片与系统设计竞赛 <span class="tl-prize">南部赛区二等奖</span></h3>
+              <p>
+                参加第八届全国大学生嵌入式芯片与系统设计竞赛，完成硬件方案设计与系统联调，
+                获南部赛区二等奖。
+              </p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">2025.03 — 2025.08</span>
+            <div class="tl-body">
+              <span class="tl-kind">竞赛 · 嵌入式负责人</span>
+              <h3>ROBOCON 机器人排球挑战赛 <span class="tl-prize">国家级三等奖</span></h3>
+              <p>
+                负责基于双目视觉的自动追踪击球机器人的嵌入式系统，完成多任务调度与双模式控制，
+                参赛并获国家级三等奖。
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 04 技能 ================= -->
+    <section id="skills" class="section">
+      <div class="section-inner">
+        <header class="section-head reveal">
+          <div class="section-title">
+            <span class="index">04</span>
+            <h2>技能</h2>
+          </div>
+          <span class="section-sub">TOOLKIT</span>
+        </header>
+
+        <div class="skills-grid reveal">
+          <div class="skill-group">
+            <p class="skill-label">编程与平台</p>
+            <ul class="chips">
+              <li>C / C++</li>
+              <li>Python</li>
+              <li>STM32F4 / F7</li>
+              <li>HT32</li>
+              <li>RK3588</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-label">嵌入式与实时系统</p>
+            <ul class="chips">
+              <li>FreeRTOS</li>
+              <li>多任务调度</li>
+              <li>UART / I2C / CAN / SPI / RS485</li>
+              <li>增量式 PID</li>
+              <li>前馈控制</li>
+              <li>状态机设计</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-label">机器人算法</p>
+            <ul class="chips">
+              <li>正 / 逆运动学</li>
+              <li>步态与轨迹规划</li>
+              <li>强化学习</li>
+              <li>PPO / SAC</li>
+              <li>Sim2Real 迁移</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-label">仿真与训练</p>
+            <ul class="chips">
+              <li>Isaac Gym / UniLab</li>
+              <li>MuJoCo</li>
+              <li>LeRobot</li>
+              <li>HIMloco</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-label">工程工具</p>
+            <ul class="chips">
+              <li>Keil MDK</li>
+              <li>STM32CubeMX</li>
+              <li>VS Code</li>
+              <li>CMake</li>
+              <li>Ozone</li>
+              <li>Git</li>
+              <li>Docker</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <p class="skill-label">硬件设计</p>
+            <ul class="chips">
+              <li>JLCEDA</li>
+              <li>原理图 / PCB</li>
+              <li>主控板设计</li>
+              <li>3D 结构建模</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© <span class="year">2026</span> Enecell · 个人主页</p>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
