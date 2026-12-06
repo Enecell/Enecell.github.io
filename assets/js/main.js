@@ -7,6 +7,48 @@
     el.textContent = String(year);
   });
 
+  /* ---------- 主题切换 ---------- */
+  const themeToggle = document.querySelector('.theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const syncThemeUI = () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    if (themeToggle) {
+      const label = isDark ? '切换到浅色模式' : '切换到深色模式';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    }
+
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#111316' : '#f4f1ea');
+    }
+  };
+
+  syncThemeUI();
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next =
+        document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      syncThemeUI();
+    });
+  }
+
+  // 用户没有手动选择时，跟随系统主题变化
+  themeQuery.addEventListener?.('change', (event) => {
+    if (localStorage.getItem('theme')) return;
+    document.documentElement.setAttribute(
+      'data-theme',
+      event.matches ? 'dark' : 'light'
+    );
+    syncThemeUI();
+  });
+
   /* ---------- 入场动效 ---------- */
   const revealTargets = document.querySelectorAll('.reveal');
 

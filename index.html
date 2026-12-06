@@ -7,6 +7,19 @@
   <meta name="description" content="机器人方向应用工程师的个人主页：强化学习运动控制、Sim2Real 迁移与嵌入式部署。" />
   <meta name="theme-color" content="#f4f1ea" />
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+
+  <!-- 主题：优先本地记忆，其次跟随系统；放在 CSS 前避免闪白 -->
+  <script>
+    (() => {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#111316' : '#f4f1ea');
+    })();
+  </script>
+
   <link rel="stylesheet" href="assets/css/style.css" />
 
   <!-- 每次进入页面随机选择一张背景图；增删图片只需改这个数组 -->
@@ -34,12 +47,24 @@
         <span>Enecell</span>
       </a>
 
-      <nav class="nav" aria-label="页面导航">
-        <a href="#about">关于</a>
-        <a href="#projects">项目</a>
-        <a href="#experience">经历</a>
-        <a href="#skills">技能</a>
-      </nav>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="页面导航">
+          <a href="#about">关于</a>
+          <a href="#projects">项目</a>
+          <a href="#experience">经历</a>
+          <a href="#skills">技能</a>
+        </nav>
+
+        <button class="theme-toggle" type="button" aria-label="切换深色模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -288,7 +313,7 @@
             </div>
           </li>
           <li class="reveal">
-            <span class="tl-date">2026.08</span>
+            <span class="tl-date">2026.07</span>
             <div class="tl-body">
               <span class="tl-kind">竞赛</span>
               <h3>第九届全国大学生嵌入式芯片与系统设计竞赛<span class="tl-prize">南部赛区二等奖</span></h3>
